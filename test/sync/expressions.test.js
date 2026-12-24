@@ -23,6 +23,11 @@ describe('expressions', () => {
       assert.deepEqual(e.sync('{ a: b }', { a: 2 }, opts), undefined);
     });
 
+    it('should support keys that are 0 or an empty string', () => {
+      assert.deepEqual(e.sync('({ 0: "a", 1: "b" })', {}, opts), { 0: 'a', 1: 'b' });
+      assert.deepEqual(e.sync('({ "": a })', { a: 'x' }, opts), { '': 'x' });
+    });
+
     it('should support computed properties', async () => {
       assert.deepEqual(await e('({ [a]: a })', { a: 'x' }, opts), { x: 'x' });
       assert.deepEqual(await e('({ [a]: b })', { a: 'x', b: 'y' }, opts), { x: 'y' });
